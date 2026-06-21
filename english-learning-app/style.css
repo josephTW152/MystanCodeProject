@@ -1,0 +1,181 @@
+:root {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --card-2: #273449;
+  --accent: #38bdf8;
+  --accent-2: #818cf8;
+  --good: #34d399;
+  --bad: #f87171;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --radius: 16px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, "Segoe UI", "Microsoft JhengHei", Roboto, sans-serif;
+  background: linear-gradient(160deg, #0f172a, #1e1b4b);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 16px;
+  line-height: 1.6;
+}
+
+.app {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+header {
+  text-align: center;
+  padding: 12px 0 8px;
+}
+
+header h1 {
+  font-size: 1.6rem;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+header p { color: var(--muted); font-size: 0.9rem; }
+
+.controls {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 14px 0;
+}
+
+select, button {
+  font: inherit;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+  color: var(--text);
+  background: var(--card-2);
+  transition: transform 0.1s, background 0.2s;
+}
+select:hover, button:hover { background: #34465f; }
+button:active { transform: scale(0.97); }
+
+.tabs { display: flex; gap: 6px; justify-content: center; margin-bottom: 14px; flex-wrap: wrap; }
+.tab {
+  background: var(--card);
+  border: 1px solid transparent;
+}
+.tab.active {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color: #0b1220;
+  font-weight: 600;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-around;
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 12px;
+  margin-bottom: 16px;
+  font-size: 0.85rem;
+}
+.stats div { text-align: center; }
+.stats .num { font-size: 1.3rem; font-weight: 700; color: var(--accent); }
+
+.panel { display: none; }
+.panel.active { display: block; animation: fade 0.3s; }
+@keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* Flashcard */
+.flashcard {
+  perspective: 1200px;
+  height: 320px;
+  margin-bottom: 16px;
+}
+.flashcard-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+  cursor: pointer;
+}
+.flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+.face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  background: var(--card);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.35);
+}
+.face.back { transform: rotateY(180deg); background: var(--card-2); }
+.word { font-size: 2.4rem; font-weight: 700; }
+.phonetic { color: var(--accent); margin: 6px 0; }
+.pos { color: var(--muted); font-style: italic; }
+.zh { font-size: 1.8rem; font-weight: 600; margin-bottom: 10px; }
+.example { color: var(--text); margin-top: 8px; }
+.example-zh { color: var(--muted); font-size: 0.9rem; }
+.hint { color: var(--muted); font-size: 0.8rem; margin-top: 14px; }
+
+.row { display: flex; gap: 8px; justify-content: center; margin-bottom: 8px; }
+.btn-primary { background: linear-gradient(90deg, var(--accent), var(--accent-2)); color: #0b1220; font-weight: 600; }
+.btn-good { background: var(--good); color: #06281c; font-weight: 600; }
+.btn-bad { background: var(--bad); color: #2b0a0a; font-weight: 600; }
+.speak { font-size: 1.4rem; padding: 8px 14px; }
+
+/* Quiz */
+.question {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 24px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+.question .q-word { font-size: 2rem; font-weight: 700; }
+.options { display: grid; gap: 10px; }
+.option {
+  text-align: left;
+  background: var(--card);
+  padding: 14px;
+  font-size: 1rem;
+}
+.option.correct { background: var(--good); color: #06281c; }
+.option.wrong { background: var(--bad); color: #2b0a0a; }
+
+/* Spelling */
+.spell-box {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 24px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+.spell-box input {
+  font: inherit;
+  font-size: 1.4rem;
+  text-align: center;
+  padding: 12px;
+  border-radius: 10px;
+  border: 2px solid var(--card-2);
+  background: #0b1220;
+  color: var(--text);
+  width: 100%;
+  margin-top: 12px;
+}
+.spell-box input:focus { outline: none; border-color: var(--accent); }
+.feedback { margin-top: 12px; font-weight: 600; min-height: 1.5em; }
+.feedback.good { color: var(--good); }
+.feedback.bad { color: var(--bad); }
+
+footer { text-align: center; color: var(--muted); font-size: 0.75rem; padding: 20px 0 8px; }

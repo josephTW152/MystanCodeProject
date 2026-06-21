@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>英文學習 App | English Learning</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>📚 英文學習 App</h1>
+      <p>單字卡 · 測驗 · 拼字練習</p>
+    </header>
+
+    <div class="controls">
+      <select id="deck-select" aria-label="選擇單字庫"></select>
+    </div>
+
+    <div class="stats">
+      <div><div class="num" id="stat-learned">0/0</div>已學單字</div>
+      <div><div class="num" id="stat-acc">0%</div>正確率</div>
+      <div><div class="num" id="stat-answered">0</div>作答數</div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-mode="flashcard">單字卡</button>
+      <button class="tab" data-mode="quiz">測驗</button>
+      <button class="tab" data-mode="spelling">拼字</button>
+    </div>
+
+    <!-- 單字卡 Flashcard -->
+    <section class="panel active" id="panel-flashcard">
+      <div class="flashcard" id="flashcard">
+        <div class="flashcard-inner">
+          <div class="face front">
+            <div class="word" id="fc-word"></div>
+            <div class="phonetic" id="fc-phonetic"></div>
+            <div class="pos" id="fc-pos"></div>
+            <div class="hint">點一下翻面看中文 👆</div>
+          </div>
+          <div class="face back">
+            <div class="zh" id="fc-zh"></div>
+            <div class="example" id="fc-example"></div>
+            <div class="example-zh" id="fc-example-zh"></div>
+            <div class="hint">點一下翻回英文</div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <button id="fc-speak" class="speak">🔊</button>
+        <button id="fc-prev">← 上一個</button>
+        <button id="fc-next" class="btn-primary">下一個 →</button>
+      </div>
+      <p style="text-align:center;color:var(--muted)" id="fc-counter"></p>
+    </section>
+
+    <!-- 測驗 Quiz -->
+    <section class="panel" id="panel-quiz">
+      <div class="question">
+        <div class="q-word" id="quiz-word"></div>
+        <div class="phonetic" id="quiz-phonetic"></div>
+        <button id="quiz-speak" class="speak" style="margin-top:8px">🔊 發音</button>
+      </div>
+      <div class="options" id="quiz-options"></div>
+      <div class="row" style="margin-top:12px">
+        <button id="quiz-next" class="btn-primary">下一題 →</button>
+      </div>
+    </section>
+
+    <!-- 拼字 Spelling -->
+    <section class="panel" id="panel-spelling">
+      <div class="spell-box">
+        <div class="zh" id="spell-zh"></div>
+        <div class="phonetic" id="spell-phonetic"></div>
+        <button id="spell-speak" class="speak" style="margin-top:8px">🔊 聽發音</button>
+        <input id="spell-input" type="text" placeholder="輸入英文單字…" autocomplete="off" autocapitalize="off" spellcheck="false" />
+        <div class="feedback" id="spell-feedback"></div>
+      </div>
+      <div class="row">
+        <button id="spell-skip">略過</button>
+        <button id="spell-check" class="btn-primary">檢查答案</button>
+      </div>
+    </section>
+
+    <footer>資料儲存在你的瀏覽器本機 · 開啟 index.html 即可使用</footer>
+  </div>
+
+  <script src="words.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
